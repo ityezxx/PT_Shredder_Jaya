@@ -1,0 +1,649 @@
+:root {
+  --primary: #25a0e7;
+  --bg: #38b6ff;
+  --header-height: 70px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+  color: #333;
+}
+
+/* ================= HEADER ================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 60px;
+  height: var(--header-height);
+  background: var(--primary);
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+.logo a {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  font-style: italic;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: 300;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  opacity: 0.8;
+}
+
+/* ================= GLOBAL SECTION ================= */
+section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 8%;
+}
+
+/* ================= HERO ================= */
+.hero_section {
+  margin-top: var(--header-height);
+  background-image: url("Desain tanpa judul.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  justify-content: flex-start;
+}
+
+.hero_section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(37, 160, 231, 0.9) 40%,
+    rgba(37, 160, 231, 0.4) 70%,
+    rgba(37, 160, 231, 0) 100%
+  );
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.judul_pt {
+  font-size: 45px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.hero_section p {
+  color: white;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* HERO BUTTON */
+.btn-hero {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 30px;
+  background: white;
+  color: var(--primary);
+  font-weight: 600;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-hero:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* ================= ABOUT ================= */
+.about {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 8%;
+  background: #ffffff;
+}
+
+.about-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.about-content {
+  flex: 1;
+}
+
+.about-content h1 {
+  font-size: 42px;
+  color: var(--primary);
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.about-content h1::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: var(--primary);
+  display: block;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+.about-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 550px;
+  color: #444;
+}
+
+/* IMAGE */
+.about-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 380px;
+  transition: 0.4s ease;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
+}
+
+.about-image img:hover {
+  transform: scale(1.05) rotate(-3deg);
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .about-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-content p {
+    margin: auto;
+  }
+
+  .about-image img {
+    max-width: 300px;
+    margin-top: 40px;
+  }
+}
+
+/* ================= OUR TEAM ================= */
+.ourteam {
+  background: var(--bg);
+  flex-direction: column;
+  text-align: center;
+}
+
+.ourteam h1 {
+  font-size: 36px;
+  margin-bottom: 60px;
+  color: white;
+}
+
+.team-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+/* CARD */
+.team-card {
+  background: #ffffff;
+  padding: 50px 25px;
+  border-radius: 25px;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+/* Hover Effect */
+.team-wrapper:hover .team-card {
+  opacity: 0.5;
+  filter: blur(2px);
+  transform: scale(0.95);
+}
+
+.team-wrapper .team-card:hover {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(-15px) scale(1);
+  box-shadow: 0 20px 40px rgba(11, 118, 180, 0.2);
+  z-index: 2;
+}
+
+/* IMAGE */
+.img-box {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid var(--primary);
+  transition: 0.4s;
+}
+
+.team-card:hover .img-box {
+  box-shadow: 0 0 25px var(--primary);
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: grayscale(60%) brightness(0.6);
+  transition: 0.4s;
+}
+
+.team-card:hover .img-box img {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.1);
+}
+
+.team-card h3 {
+  margin: 15px 0 5px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.team-card h4 {
+  font-weight: 500;
+  font-size: 15px;
+}
+
+/* ================= SERVICE ================= */
+.service {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  padding: 100px 8%;
+}
+
+.service-container {
+  text-align: center;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.service h1 {
+  font-size: 36px;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.service-desc {
+  max-width: 700px;
+  margin: 0 auto 60px;
+  line-height: 1.6;
+}
+
+.service-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.service-card {
+  background: var(--bg);
+  padding: 40px 25px;
+  border-radius: 20px;
+  transition: 0.4s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(37, 160, 231, 0.2);
+}
+
+.service-card .icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  color: white;
+}
+
+.service-card p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.service-wrapper .service-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .service-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= PRODUCT ================= */
+.produk {
+  background: var(--bg);
+  flex-direction: column;
+}
+
+.produk h1 {
+  margin-bottom: 60px;
+  font-size: 32px;
+  color: white;
+}
+
+.product-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+}
+
+.product-image img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(190, 190, 190, 0.1);
+}
+
+.product-content {
+  flex: 1;
+}
+
+.product-content h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: white;
+}
+
+.product-content p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+  color: white;
+}
+
+.product-spec {
+  margin-bottom: 25px;
+  padding-left: 20px;
+}
+
+.product-spec li {
+  margin-bottom: 8px;
+  color: white;
+}
+
+.btn-product {
+  display: inline-block;
+  padding: 12px 25px;
+  background: white;
+  color: var(--primary);
+  text-decoration: none;
+  border-radius: 6rem;
+  transition: 0.3s;
+}
+
+.btn-product:hover {
+  background: var(--bg);
+  color: white;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  header {
+    padding: 0 20px;
+  }
+
+  .judul_pt {
+    font-size: 30px;
+  }
+
+  .team-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .product-wrapper {
+    flex-direction: column;
+  }
+}
+/* ========================================= */
+/* ========== EXTRA LARGE SCREEN =========== */
+/* ========================================= */
+@media (min-width: 1400px) {
+  section {
+    padding: 120px 12%;
+  }
+
+  .about-content h1 {
+    font-size: 48px;
+  }
+
+  .judul_pt {
+    font-size: 55px;
+  }
+
+  .team-wrapper {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .service-wrapper {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ========================================= */
+/* =============== LAPTOP ================== */
+/* ========================================= */
+@media (max-width: 1200px) {
+  section {
+    padding: 100px 6%;
+  }
+
+  .about-wrapper {
+    gap: 40px;
+  }
+
+  .team-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ========================================= */
+/* =============== TABLET ================== */
+/* ========================================= */
+@media (max-width: 992px) {
+  header {
+    padding: 0 30px;
+  }
+
+  .navbar a {
+    margin-left: 15px;
+    font-size: 14px;
+  }
+
+  .hero-text {
+    max-width: 500px;
+  }
+
+  .about-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-content p {
+    margin: auto;
+  }
+
+  .team-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .service-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .product-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .product-image img {
+    max-width: 350px;
+  }
+}
+
+/* ========================================= */
+/* ============= HANDPHONE BESAR =========== */
+/* ========================================= */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    height: auto;
+    padding: 15px;
+  }
+
+  .navbar {
+    margin-top: 10px;
+  }
+
+  .judul_pt {
+    font-size: 28px;
+  }
+
+  .hero_section {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-text {
+    margin: 0;
+  }
+
+  section {
+    padding: 90px 20px;
+  }
+
+  .about-content h1 {
+    font-size: 32px;
+  }
+
+  .service h1,
+  .ourteam h1,
+  .produk h1 {
+    font-size: 28px;
+  }
+
+  .service-card,
+  .team-card {
+    padding: 30px 20px;
+  }
+
+  .product-content h2 {
+    font-size: 20px;
+  }
+}
+
+/* ========================================= */
+/* ============= HANDPHONE KECIL =========== */
+/* ========================================= */
+@media (max-width: 576px) {
+  .judul_pt {
+    font-size: 24px;
+  }
+
+  .hero_section p {
+    font-size: 14px;
+  }
+
+  .btn-hero,
+  .btn-product {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .about-image img {
+    max-width: 220px;
+  }
+
+  .img-box {
+    width: 130px;
+    height: 130px;
+  }
+
+  .team-card h3 {
+    font-size: 16px;
+  }
+
+  .team-card h4 {
+    font-size: 13px;
+  }
+
+  .service-card h3 {
+    font-size: 16px;
+  }
+
+  .service-card p {
+    font-size: 13px;
+  }
+}

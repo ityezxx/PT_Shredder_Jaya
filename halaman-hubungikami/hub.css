@@ -1,0 +1,167 @@
+/* =======================
+   GLOBAL
+======================= */
+body {
+  font-family: Arial, sans-serif;
+  background: #3da0d8;
+  margin: 0;
+  padding: 0;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  margin-top: 80px;
+  padding: 0 20px;
+}
+
+/* =======================
+   MAIN BOX
+======================= */
+.main-box {
+  background: white;
+  max-width: 1000px;
+  width: 90%;
+  margin: 40px auto;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Layout dalam kotak */
+.contact-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Maps */
+.map-box {
+  flex: 1;
+}
+
+.map-box iframe {
+  width: 100%;
+  height: 350px;
+  border: none;
+  border-radius: 15px;
+}
+
+/* Kontak */
+.contact-box {
+  flex: 1;
+  text-align: left;
+  color: #333;
+}
+
+.contact-item {
+  margin: 20px 0;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.contact-item i {
+  font-size: 22px;
+  margin-right: 12px;
+  color: #3da0d8;
+}
+
+/* Tombol */
+.back-btn {
+  margin-top: 30px;
+  padding: 12px 30px;
+  border: none;
+  background: #3da0d8;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 15px;
+  width: 20rem;
+  max-width: 100%;
+}
+
+.back-btn:hover {
+  background: #2b85b8;
+}
+
+/* =======================
+   RESPONSIVE BREAKPOINT
+======================= */
+
+/* 💻 Laptop (1024px) */
+@media (max-width: 1024px) {
+  .main-box {
+    padding: 30px;
+  }
+
+  .contact-item {
+    font-size: 16px;
+  }
+}
+
+/* 📱 Tablet (768px) */
+@media (max-width: 768px) {
+  .contact-wrapper {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .map-box iframe {
+    height: 280px;
+  }
+
+  .contact-box {
+    text-align: center;
+  }
+
+  .contact-item {
+    justify-content: center;
+  }
+
+  .back-btn {
+    width: 100%;
+  }
+}
+
+/* 📱 HP Besar (480px) */
+@media (max-width: 480px) {
+  .main-box {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .map-box iframe {
+    height: 230px;
+  }
+
+  .contact-item {
+    font-size: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-item i {
+    margin-bottom: 5px;
+  }
+}
+
+/* 📱 HP Kecil (360px) */
+@media (max-width: 360px) {
+  .container {
+    margin-top: 40px;
+  }
+
+  .main-box {
+    padding: 15px;
+  }
+
+  .map-box iframe {
+    height: 200px;
+  }
+
+  .contact-item {
+    font-size: 13px;
+  }
+}
